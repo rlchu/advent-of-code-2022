@@ -22,10 +22,6 @@ class Day08
       rt = @trees.column(col)[0...col]
       lt = @trees.column(col)[col+1..@column_size]
 
-      if rt + [e] + lt != @trees.column(col).to_a
-        binding.pry
-      end
-
       if at.all? { e > _1 } ||
           bt.all? { e > _1 } ||
           rt.all? { e> _1  } ||
