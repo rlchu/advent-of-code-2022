@@ -3,19 +3,19 @@
 module Day03
   class << self
     PRIORITY_ORDER = " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")
+    PRIORITY_MAP = PRIORITY_ORDER.each_with_index.to_h.freeze
 
     def part1(rucksacks)
       rucksacks.map do
-        rucksack = _1.swapcase
-        priority = divide_into_compartments(rucksack.chars).inject(:&).sort.first.swapcase
-        PRIORITY_ORDER.find_index(priority)
+        priority = divide_into_compartments(_1.chars).inject(:&).first
+        PRIORITY_MAP[priority]
       end.sum
     end
 
     def part2(rucksacks)
       rucksacks.each_slice(3).map do |group|
-        priority = group.map { _1.swapcase.chars }.inject(:&).first.swapcase
-        PRIORITY_ORDER.find_index(priority)
+        priority = group.map { _1.chars }.inject(:&).first
+        PRIORITY_MAP[priority]
       end.sum
     end
 

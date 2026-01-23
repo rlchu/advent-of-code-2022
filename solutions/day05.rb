@@ -27,11 +27,8 @@ class Day05
   end
 
   def move_crates_in_batches(quantity, from_index, to_index)
-    batch = []
-    quantity.times do
-      batch.unshift(crates[from_index].pop)
-    end
-    crates[to_index] = crates[to_index] + batch
+    batch = crates[from_index].pop(quantity)
+    crates[to_index].concat(batch)
   end
 
   def move_crates(iterations, from_index, to_index)

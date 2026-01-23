@@ -1,3 +1,5 @@
+require 'set'
+
 class Day06
   attr_reader :datastream
 
@@ -17,7 +19,7 @@ class Day06
 
   def marker(n)
     datastream.chars.each_cons(n).with_index do |slice, i|
-      return i + n if slice.uniq.length == n
+      return i + n if slice.size == Set.new(slice).size
     end
   end
 end
